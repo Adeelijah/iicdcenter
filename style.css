@@ -1,0 +1,25 @@
+@font-face{font-family:Display;src:url(assets/display.ttf);font-style:italic;font-display:swap}
+body{margin:0;background:#351308;color:#fff6e6;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;isolation:isolate}
+body:before{content:"";position:fixed;inset:-3%;z-index:-1;background:linear-gradient(#26090098,#230300ba),url(assets/wheel.jpg) center/cover;filter:blur(1.35vw) saturate(1.35)}
+/* Keep the original emblem in colour and reverse only the lettering. */
+header{position:absolute;top:4vh;left:3vw;width:15vw;aspect-ratio:430/226}
+header:before,header:after{content:"";position:absolute;inset:0;background:url(assets/logo.jpg) 50% 43%/104.65% auto no-repeat}
+header:before{clip-path:inset(0 63.8% 0 0)}
+header:after{clip-path:inset(0 0 0 38%);filter:grayscale(1) invert(1) contrast(1.8);mix-blend-mode:screen}
+main{font-size:min(8.5vw,16svh);padding:1.25em 0 1em}
+h1{font:italic 1em/.86 Display,serif;letter-spacing:-.032em;margin:0;padding-right:.06em;-webkit-text-stroke:.021em;transform:skewX(-6deg)}
+p{font: .325em/1.25 Georgia,serif;margin:.85em 0 1.1em}
+nav{display:flex;justify-content:center;gap:.46em}
+a{display:grid;place-items:center;width:max(44px,.66em);height:max(44px,.66em);aspect-ratio:1;box-sizing:border-box;border:max(1.5px,.025em) solid;border-radius:50%;color:inherit;transition:background-color .25s,color .25s}
+svg{height:58%;width:58%;fill:currentColor}
+a:hover,a:focus-visible{background:#fff6e6;color:#351308;border-color:#fff6e6}
+@media(max-aspect-ratio:1/1){
+body:before{background-position:21% center;filter:blur(2.8vw) saturate(1.35)}
+header{width:34vw;left:5vw;top:2svh}
+main{font-size:15.8vw;padding-top:1.65em}
+p{font-size:.33em}
+}
+@media(prefers-reduced-motion:no-preference){
+main{animation:appear .55s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+}
