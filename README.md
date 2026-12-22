@@ -1,0 +1,10 @@
+# IICD Center — redesign review branch
+Static HTML/CSS/JS, no backend or external runtime dependencies. All publishable files in `public/`. Run `python3 -m http.server 8080 --directory public` locally. All pages intentionally carry noindex/nofollow for review; remove these meta tags only after production approval. Drafts are outside the publish root. No deployment or merge is requested by this commit.
+
+## Source and editorial notes
+Content derived from the former IICD site (https://iicdcenter.netlify.app/ and original repository main): about.html, the-space.html, artist-residency.html, abuja-open-house-2019.html, abuja-open-house-2022.html, abuja-open-house-2025.html, exhibitions.html, past-events.html, the-gallery.html. Contact, founding and operating details updated according to client confirmations. Inconsistent edition durations, anniversary claims, fees and unconfirmed details omitted. 2022 banner uses its original wording; conflicting Catalytic Synthesis dating excluded.
+
+All media from original repository files; optimized WebP, no AI or stock photographs. Home gallery images from archive 2025 gallery: DSC01217.jpeg, DSC01275.jpeg, DSC02184.jpeg. Residency image is the photograph cropped from 2017 open call 20617045_10155647708694851_729990303113732469_o.jpg. Founder: Nduwhite-img.jpg. Space: the-space.jpg. Logo: iicdcenterlogo.jpg. 2019 and 2022 banners original archive. Historical AAM, Institut Français Nigeria and U.S. Embassy insignia cropped from 2017 open call; Transcorp Hilton insignia from 2019 festival banner. Historical association is supported by IICD's archive, not evidence of current sponsorship. Ford Foundation, British Council, AD Connect, Mswitch displayed as names only pending reliable marks/permission. Gallery imagery selected from the original 2025 archive; captions describe documented events rather than assigning people or artworks unverified identities.
+
+## Deployment
+Keep this branch separate from main and the live maintenance repository. For a later approved preview, configure static assets root `public`. Do not connect a custom production domain until approval.
