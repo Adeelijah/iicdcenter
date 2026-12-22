@@ -7,6 +7,7 @@
   function closeMenu() {
     if (!nav || !toggle) return;
     nav.classList.remove('open');
+    document.body.classList.remove('nav-open');
     toggle.setAttribute('aria-expanded','false');
     if (mobile.matches) nav.setAttribute('inert',''); else nav.removeAttribute('inert');
   }
@@ -18,6 +19,7 @@
       if (!open) { closeMenu(); return; }
       nav.removeAttribute('inert');
       nav.classList.add('open');
+      document.body.classList.add('nav-open');
       toggle.setAttribute('aria-expanded','true');
     });
     nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
