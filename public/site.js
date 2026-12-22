@@ -146,6 +146,21 @@
     paintPause(); schedule();
   }
 
+  // Static enquiry: compose a draft locally instead of claiming a server sent a message.
+  const enquiry = document.querySelector('#contact-enquiry');
+  if (enquiry) {
+    enquiry.addEventListener('submit', event => {
+      event.preventDefault();
+      const values = new FormData(enquiry);
+      const name = String(values.get('name') || '').trim();
+      const email = String(values.get('email') || '').trim();
+      const message = String(values.get('message') || '').trim();
+      const subject = 'Website enquiry — IICD Center';
+      const body = 'Name: ' + name + '\r\nEmail: ' + email + '\r\n\r\n' + message;
+      window.location.href = 'mailto:nduwhite@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
+
   const dialog = document.querySelector('#photo-dialog');
   if (dialog) {
     const picture = dialog.querySelector('img'), caption = dialog.querySelector('figcaption');
