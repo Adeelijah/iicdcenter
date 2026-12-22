@@ -89,7 +89,6 @@
     const dots = [...carousel.querySelectorAll('.dot')];
     const frame = carousel.querySelector('.carousel-frame');
     const pause = carousel.querySelector('.pause');
-    const caption = carousel.querySelector('figcaption');
     const controls = carousel.querySelector('.carousel-controls');
     let index = 0, timer, manualPause = reducedMotion.matches, hover = false, focused = false, onScreen = true;
     const pauseIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>';
@@ -106,7 +105,6 @@
         if (i===index) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden','true');
       });
       dots.forEach((d,i) => d.setAttribute('aria-current',String(i===index)));
-      caption.textContent = slides[index].dataset.caption;
     }
     function schedule() {
       clearTimeout(timer);
@@ -157,17 +155,16 @@
       const message = String(values.get('message') || '').trim();
       const subject = 'Website enquiry — IICD Center';
       const body = 'Name: ' + name + '\r\nEmail: ' + email + '\r\n\r\n' + message;
-      window.location.href = 'mailto:nduwhite@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:iicdcenter@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   }
 
   const dialog = document.querySelector('#photo-dialog');
   if (dialog) {
-    const picture = dialog.querySelector('img'), caption = dialog.querySelector('figcaption');
+    const picture = dialog.querySelector('img');
     document.querySelectorAll('[data-photo]').forEach(button => button.addEventListener('click', () => {
       const img=button.querySelector('img');
       picture.src=img.src; picture.alt=img.alt;
-      caption.textContent=button.parentElement.querySelector('figcaption').textContent;
       dialog.showModal();
     }));
     dialog.querySelector('button').addEventListener('click', () => dialog.close());
